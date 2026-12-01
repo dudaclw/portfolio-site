@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eduardakacprzak.vercel.app/sitemap.xml
