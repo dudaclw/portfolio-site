@@ -20,12 +20,6 @@ export const devProjects: DevProject[] = [
     repo: gh("projects-dashboard"), url: "https://projects-dashboard-henna-tau.vercel.app", cover: "/projects/projects-dashboard.jpg",
   },
   {
-    slug: "glicoBuddy", name: "Glico Buddy", kind: "saúde",
-    desc: "Registro de glicemia com cara de jogo cozy: cada medição vira progresso numa fazendinha, com missões diárias, sequências, histórico e relatórios.",
-    stack: ["React 19", "TanStack Start", "TypeScript", "Supabase"],
-    repo: gh("glico-buddy"), url: "https://glico-buddy.vercel.app", cover: "/projects/glico-buddy.jpg",
-  },
-  {
     slug: "capacityView", name: "Capacity View", kind: "gestão de equipe",
     desc: "Calendário de capacidade: quem está em qual projeto e quando, sobrealocação, ausências e simulação de alocações antes de confirmar.",
     stack: ["React 19", "Vite", "TypeScript", "shadcn/ui"],
