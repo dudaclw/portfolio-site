@@ -1,32 +1,23 @@
-import Header from "@/components/Header";
+import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import ProjectGrid from "@/components/ProjectGrid";
-import ServiceTable from "@/components/ServiceTable";
-import ProcessSteps from "@/components/ProcessSteps";
-import Apps from "@/components/Apps";
-import About from "@/components/About";
-import Faq from "@/components/Faq";
-import BriefingForm from "@/components/BriefingForm";
-import Footer from "@/components/Footer";
-import WhatsAppFab from "@/components/WhatsAppFab";
+import WebProjects from "@/components/WebProjects";
+import DevProjects from "@/components/DevProjects";
+import Stack from "@/components/Stack";
+import Process from "@/components/Process";
+import Contact from "@/components/Contact";
 
 export default function App() {
   return (
     <>
-
-      <Header />
+      <Nav />
       <main>
         <Hero />
-        <ProjectGrid />
-        <ServiceTable />
-        <Apps />
-        <ProcessSteps />
-        <About />
-        <Faq />
-        <BriefingForm />
+        <WebProjects />
+        <DevProjects />
+        <Stack />
+        <Process />
+        <Contact />
       </main>
-      <Footer />
-      <WhatsAppFab />
     </>
   );
 }

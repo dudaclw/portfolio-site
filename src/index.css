@@ -1,47 +1,51 @@
 @import "tailwindcss";
 
 @theme {
-  /* papel + pedra + grafite + um laranja sólido. Nada de gradiente, blur ou canto redondo. */
-  --color-bone: #edebe8;   /* papel: fundo principal */
-  --color-stone: #e0dad5;  /* pedra: janelas e blocos alternados */
-  --color-night: #424249;  /* grafite: texto, bordas, sombras duras, faixas escuras */
-  --color-coal: #36363c;   /* grafite um tom abaixo, superfícies dentro das faixas escuras */
-  --color-ink: #edebe8;    /* texto claro sobre o grafite */
-  --color-accent: #ff5e2c;
-  --color-caramel: #ff5e2c;
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
-  --font-display: "Archivo Variable", system-ui, sans-serif;
+  /* terminal escuro + azul */
+  --color-void: #0a0a0c;
+  --color-panel: #111115;
+  --color-line: #26262d;
+  --color-ink: #edebe8;
+  --color-dim: #8b8b94;
+  --color-accent: #3d7bff;
+  --font-sans: "Geist Mono Variable", ui-monospace, monospace;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
-  --font-pixel: "Pixelify Sans Variable", ui-monospace, monospace;
-  --shadow-hard: 5px 5px 0 var(--color-night);
-  --shadow-hard-sm: 3px 3px 0 var(--color-night);
+  --font-display: "Archivo Variable", system-ui, sans-serif;
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
-body { background: var(--color-bone); color: var(--color-night); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; }
+/* fundo: azul-marinho escuro com dois focos de azul, fixo enquanto a página rola */
+body {
+  background:
+    radial-gradient(ellipse 70% 55% at 85% 0%, rgb(61 123 255 / .22), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgb(61 123 255 / .14), transparent 65%),
+    linear-gradient(160deg, #0a0a0c 0%, #0b1022 55%, #070912 100%);
+  background-attachment: fixed;
+  color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--color-accent); color: #000; }
-:focus-visible { outline: 2px dashed var(--color-accent); outline-offset: 3px; }
+:focus-visible { outline: 1px dashed var(--color-accent); outline-offset: 3px; }
 
-/* títulos: grotesk condensada, preta de pesada, caixa alta */
-.display { font-family: var(--font-display); font-weight: 900; font-stretch: 72%; text-transform: uppercase; letter-spacing: -0.01em; line-height: .88; }
-/* destaque = texto selecionado, como um item de menu ativo */
-.display em { font-style: normal; background: var(--color-accent); color: #000; padding: 0 .08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.display { font-family: var(--font-display); font-weight: 900; font-stretch: 78%; text-transform: uppercase; letter-spacing: -0.02em; line-height: .86; }
 
-/* botão que afunda ao clicar */
-.press { transition: transform .08s, box-shadow .08s; }
-.press:active { transform: translate(3px, 3px); box-shadow: none; }
+/* malha de fundo, só linhas */
+.grid-bg {
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
 
-.no-scrollbar { scrollbar-width: none; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
-
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise .3s steps(3) both; }
-@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
-.nudge { animation: nudge 1.6s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .caret { animation: blink 1s steps(1) infinite; }
 
+/* aparece ao entrar na tela */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+.marquee.rev { animation-direction: reverse; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee, .caret { animation: none; }
 }

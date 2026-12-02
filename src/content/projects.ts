@@ -1,84 +1,49 @@
+// sites (web). Capas em public/projects, as do GitHub vêm de docs/screenshot.png de cada repositório.
 export type Project = {
   slug: string;
   name: string;
-  status: "entregue" | "proposta";
-  category: "salao" | "restaurante" | "outro";
+  status: "cliente" | "no-ar" | "proposta";
   shortLine: string;
-  context?: string;
-  solution: string;
   highlights: string[];
-  testimonial?: { text: string; author: string };
   url: string;
   cover: string;
-  mobileCover: string;
   coverAlt: string;
-  order: number;
 };
 
 export const projects: Project[] = [
   {
-    slug: "kauffhair",
-    name: "Kauffhair",
-    status: "entregue",
-    category: "salao",
-    shortLine: "Site do salão da Vivi, especialista em mechas, penteados e noivas.",
-    context:
-      "O salão atendia tudo pelo Instagram e pelo WhatsApp, sem um lugar que mostrasse cada serviço e cada profissional.",
-    solution:
-      "Um site com uma seção por serviço, antes e depois interativo, galeria de penteados por ocasião, processo de noivas em 3 etapas e um botão de WhatsApp com mensagem pronta para cada serviço.",
-    highlights: ["Comparador antes/depois", "Equipe por especialidade", "Perguntas frequentes"],
-    // testimonial: { text: "[Depoimento da Vivi]", author: "Vivi, Kauffhair" },
+    slug: "kauffhair", name: "Kauffhair", status: "cliente",
+    shortLine: "Landing page do salão especialista em mechas, penteados de evento e noivas.",
+    highlights: ["Serviços por especialidade", "Antes e depois", "Agendamento pelo WhatsApp"],
     url: "https://kauffhair.vercel.app",
-    cover: "/projects/kauffhair.jpg",
-    mobileCover: "/projects/kauffhair-mobile.jpg",
-    coverAlt: "Página inicial do site Kauffhair no computador",
-    order: 1,
+    cover: "/projects/kauffhair.jpg", coverAlt: "Topo da landing page da Kauffhair",
   },
   {
-    slug: "casa-do-joao",
-    name: "Casa do João",
-    status: "proposta",
-    category: "restaurante",
+    slug: "mias-crochet", name: "Mia's Crochet", status: "no-ar",
+    shortLine: "Loja-vitrine de crochê feito à mão, com catálogo e pedido pelo WhatsApp.",
+    highlights: ["Pronta entrega e sob encomenda", "Página de cada peça", "Catálogo no Supabase"],
+    url: "https://crochet-shop-five.vercel.app",
+    cover: "/projects/mias-crochet.jpg", coverAlt: "Página inicial da Mia's Crochet",
+  },
+  {
+    slug: "casa-do-joao", name: "Casa do João", status: "proposta",
     shortLine: "Restaurante e bar com duas unidades em Cascavel.",
-    context:
-      "Duas casas com cardápios e horários diferentes, e reservas feitas por telefone e mensagem solta.",
-    solution:
-      "Cardápio digital com 123 itens e filtros (vegetariano, sem glúten, sem lactose), status de aberto/fechado em tempo real por unidade e reserva em etapas que chega pronta no WhatsApp — com os pratos que o cliente salvou.",
-    highlights: ["Duas unidades", "Filtros alimentares", "Pratos salvos vão na reserva"],
+    highlights: ["Cardápio das duas unidades", "Filtros alimentares", "Reserva pelo WhatsApp"],
     url: "https://proposta-site-casa-do-joao.vercel.app",
-    cover: "/projects/casa-do-joao.jpg",
-    mobileCover: "/projects/casa-do-joao-mobile.jpg",
-    coverAlt: "Página inicial da proposta de site da Casa do João",
-    order: 2,
+    cover: "/projects/casa-do-joao.jpg", coverAlt: "Página inicial da proposta de site da Casa do João",
   },
   {
-    slug: "la-mafia",
-    name: "La Mafia Trattoria",
-    status: "proposta",
-    category: "restaurante",
+    slug: "la-mafia", name: "La Mafia Trattoria", status: "proposta",
     shortLine: "Trattoria italiana com identidade forte e cardápio extenso.",
-    solution:
-      "Cardápio com 67 pratos e preços por categoria, horário da semana com o dia atual destacado, atalhos para delivery e reserva com mensagem pronta.",
     highlights: ["Texto no tom da marca", "Horário dinâmico", "Links de delivery"],
-    url: "https://proposta-site-la-mafia.vercel.app",
-    cover: "/projects/la-mafia.jpg",
-    mobileCover: "/projects/la-mafia-mobile.jpg",
-    coverAlt: "Página inicial da proposta de site da La Mafia Trattoria",
-    order: 3,
+    url: "https://la-mafia-site.vercel.app",
+    cover: "/projects/la-mafia.jpg", coverAlt: "Página inicial da proposta de site da La Mafia Trattoria",
   },
   {
-    slug: "montlibanes",
-    name: "MontLibânês",
-    status: "proposta",
-    category: "restaurante",
+    slug: "montlibanes", name: "MontLibanês", status: "proposta",
     shortLine: "Restaurante sírio-libanês com 30 anos de tradição.",
-    solution:
-      "Visual que mistura árabe e português, rodízio com preço em destaque, prévia do cardápio com fotos, galeria e números da casa (anos, nota no Google, avaliações).",
     highlights: ["Identidade cultural", "Rodízio em destaque", "Como chegar"],
-    url: "https://proposta-site-montlibanes.vercel.app",
-    cover: "/projects/montlibanes.jpg",
-    mobileCover: "/projects/montlibanes-mobile.jpg",
-    coverAlt: "Página inicial da proposta de site do MontLibânês",
-    order: 4,
+    url: "https://montlibanes-site.vercel.app",
+    cover: "/projects/montlibanes.jpg", coverAlt: "Página inicial da proposta de site do MontLibanês",
   },
-].sort((a, b) => a.order - b.order) as Project[];
+];

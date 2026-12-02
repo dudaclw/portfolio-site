@@ -1,40 +1,81 @@
+import { useEffect, useRef } from "react";
 import { site } from "@/content/site";
-import { Arrow, WaLink, pillDark, pillSolid } from "./ui";
+import { useScramble, useTyped } from "@/lib/motion";
+import { WaLink, btnGhost, btnSolid } from "./ui";
+
+const script = `$ whoami
+eduarda kacprzak — engenheira de software
+$ pwd
+cascavel/pr, brasil
+$ ls projetos/
+web/  dev/
+$ status
+● disponível para novos projetos`;
 
 export default function Hero() {
+  const box = useRef<HTMLElement>(null);
+  const readout = useRef<HTMLSpanElement>(null);
+  const first = useScramble("Eduarda", true, 1100);
+  const last = useScramble("Kacprzak", true, 1500);
+  const typed = useTyped(script, true, 1, 28);
+
+  // título sobe e some conforme a pessoa rola
+  useEffect(() => {
+    const on = () => box.current?.style.setProperty("--s", String(Math.min(1, scrollY / innerHeight)));
+    addEventListener("scroll", on, { passive: true });
+    return () => removeEventListener("scroll", on);
+  }, []);
+
+  const move = (e: React.PointerEvent) => {
+    const el = box.current!;
+    const r = el.getBoundingClientRect();
+    const x = Math.round(e.clientX - r.left), y = Math.round(e.clientY - r.top);
+    el.style.setProperty("--mx", `${x}px`);
+    el.style.setProperty("--my", `${y}px`);
+    if (readout.current) readout.current.textContent = `x:${String(x).padStart(4, "0")} y:${String(y).padStart(4, "0")}`;
+  };
+
   return (
-    <section id="inicio" className="overflow-hidden bg-bone text-night">
-      <div className="mx-auto max-w-7xl px-5 pt-24 pb-16 md:px-8 md:pt-28 md:pb-24">
-        {/* cabeçalho de pôster: metadados pequenos e uma barra grossa */}
-        <div className="grid grid-cols-2 gap-4 font-mono text-[11px] leading-snug md:grid-cols-3">
-          <p><strong className="font-semibold">{site.name}</strong><br />Engenheira de software</p>
-          <p className="hidden md:block">Sites e aplicações<br />feitos do zero</p>
-          <p className="text-right">{site.city}<br />24°57′S 53°27′W</p>
-        </div>
-        <div aria-hidden className="mt-4 h-3 w-2/3 bg-night md:w-1/2" />
+    <section id="top" ref={box} onPointerMove={move} className="grid-bg relative flex min-h-svh flex-col justify-center overflow-hidden border-b border-line pt-12">
+      {/* mira que segue o cursor */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
+        <div className="absolute inset-y-0 w-px bg-accent/40" style={{ left: "var(--mx, -10px)" }} />
+        <div className="absolute inset-x-0 h-px bg-accent/40" style={{ top: "var(--my, -10px)" }} />
+        <span ref={readout} className="absolute bg-void px-1 text-[10px] text-accent" style={{ left: "calc(var(--mx, -999px) + 10px)", top: "calc(var(--my, -999px) + 10px)" }} />
+      </div>
 
-        <h1 className="display mt-6 text-[3.6rem] sm:text-8xl lg:text-[9.5rem]">
-          Sites que <em>trabalham</em> pelo seu negócio.
-        </h1>
-
-        <div className="mt-12 grid gap-8 border-t-2 border-night pt-8 md:grid-cols-[1fr_auto] md:items-end">
-          <p className="max-w-xl text-lg leading-relaxed">
-            Sites sob medida para restaurantes, salões e negócios locais, com cardápio, agendamento e contato direto pelo WhatsApp.
+      <div className="relative mx-auto grid w-full max-w-7xl gap-12 px-5 py-16 md:px-8 lg:grid-cols-[1.4fr_1fr] lg:items-end"
+        style={{ transform: "translateY(calc(var(--s, 0) * 140px))", opacity: "calc(1 - var(--s, 0) * 1.2)" }}>
+        <div>
+          <p className="text-xs text-dim"><span className="text-accent">&gt;</span> portfólio — v2.0 — {new Date().getFullYear()}</p>
+          <h1 className="display mt-6 text-[17vw] lg:text-[10.5rem]" aria-label={site.name}>
+            <span aria-hidden className="block">{first}</span>
+            <span aria-hidden className="block text-accent">{last}</span>
+          </h1>
+          <p className="mt-8 max-w-lg text-sm leading-relaxed text-dim">
+            Engenheira de software. Faço sites para negócios locais e aplicações completas, do layout ao banco de dados, escritos do zero.
           </p>
-          <div className="flex flex-wrap gap-4">
-            <WaLink origin="hero" message={`Olá, ${site.firstName}! Quero conversar sobre um site.`} className={pillSolid}>Pedir orçamento<Arrow /></WaLink>
-            <a href="#projetos" className={pillDark}>Ver projetos<Arrow dir="↓" /></a>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#web" className={btnSolid}>ver projetos <span aria-hidden className="transition-transform group-hover:translate-y-0.5">↓</span></a>
+            <WaLink origin="hero" message={`Olá, ${site.firstName}! Vi seu portfólio.`} className={btnGhost}>whatsapp <span aria-hidden>↗</span></WaLink>
           </div>
         </div>
+
+        <div className="border border-line bg-panel text-[13px]">
+          <div className="flex items-center gap-1.5 border-b border-line px-3 py-2 text-[11px] text-dim">
+            <span className="size-2 border border-dim" /><span className="size-2 border border-dim" /><span className="size-2 bg-accent" />
+            <span className="ml-2">zsh — eduarda@cascavel</span>
+          </div>
+          <pre className="min-h-[13.5rem] whitespace-pre-wrap p-4 leading-relaxed" aria-label="Terminal de apresentação">
+            {typed.split("\n").map((l, i) => (
+              <span key={i} className={`block ${l.startsWith("$") ? "text-dim" : l.startsWith("●") ? "text-accent" : ""}`}>{l}</span>
+            ))}
+            <span className="caret text-accent">▌</span>
+          </pre>
+        </div>
       </div>
 
-      <div className="border-y-2 border-night bg-stone">
-        <ul className="mx-auto flex max-w-7xl flex-wrap gap-x-8 gap-y-2 px-5 py-4 font-pixel text-sm md:px-8">
-          {["Abre rápido no celular", "Aparece no Google", "Contato direto pelo WhatsApp"].map((t) => (
-            <li key={t} className="flex items-center gap-2"><span aria-hidden className="grid size-4 place-items-center border-2 border-night bg-accent text-[10px] leading-none text-black">✓</span>{t}</li>
-          ))}
-        </ul>
-      </div>
+      <p aria-hidden className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[11px] text-dim">scroll <span className="caret">↓</span></p>
     </section>
   );
 }
