@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://eduardakacprzak.vercel.app/sitemap.xml
+Sitemap: https://kacprzak-duda.vercel.app/sitemap.xml

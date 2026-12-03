@@ -5,7 +5,7 @@ export const site = {
   city: "Cascavel/PR",
   whatsapp: "5545999106527",
   email: "egkacprzak@gmail.com",
-  domain: "https://eduardakacprzak.vercel.app", // [domínio] trocar quando tiver o próprio
+  domain: "https://kacprzak-duda.vercel.app", // [domínio] trocar quando tiver o próprio
   instagram: "https://www.instagram.com/duarda12th/",
   github: "https://github.com/dudaclw",
   linkedin: "", // [LinkedIn] vazio = link escondido
