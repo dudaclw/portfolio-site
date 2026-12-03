@@ -6,7 +6,7 @@ import { WaLink, btnGhost, btnSolid } from "./ui";
 const script = `$ whoami
 eduarda kacprzak — engenheira de software
 $ pwd
-cascavel/pr, brasil
+brasil
 $ ls projetos/
 web/  dev/
 $ status
