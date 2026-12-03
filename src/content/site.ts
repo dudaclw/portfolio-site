@@ -6,7 +6,6 @@ export const site = {
   whatsapp: "5545999106527",
   email: "egkacprzak@gmail.com",
   domain: "https://kacprzak-duda.vercel.app", // [domínio] trocar quando tiver o próprio
-  instagram: "https://www.instagram.com/duarda12th/",
   github: "https://github.com/dudaclw",
   linkedin: "", // [LinkedIn] vazio = link escondido
   scriptumRepo: "https://github.com/dudaclw/scriptum-frontend",

@@ -5,7 +5,6 @@ export default function Contact() {
   const links = [
     ["email", `mailto:${site.email}`, site.email],
     ["github", site.github, "github.com/dudaclw"],
-    ["instagram", site.instagram, "@duarda12th"],
     ["linkedin", site.linkedin, "linkedin"],
   ].filter(([, h]) => h);
 
