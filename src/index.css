@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* terminal escuro + azul */
+  /* terminal escuro + roxo */
   --color-void: #0a0a0c;
   --color-panel: #111115;
   --color-line: #26262d;
   --color-ink: #edebe8;
   --color-dim: #8b8b94;
-  --color-accent: #3d7bff;
+  --color-accent: #8b5cf6;
   --font-sans: "Geist Mono Variable", ui-monospace, monospace;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
   --font-display: "Archivo Variable", system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; }
-/* fundo: azul-marinho escuro com dois focos de azul, fixo enquanto a página rola */
+/* fundo: roxo bem escuro com dois focos de roxo, fixo enquanto a página rola */
 body {
   background:
-    radial-gradient(ellipse 70% 55% at 85% 0%, rgb(61 123 255 / .22), transparent 65%),
-    radial-gradient(ellipse 60% 50% at 0% 100%, rgb(61 123 255 / .14), transparent 65%),
-    linear-gradient(160deg, #0a0a0c 0%, #0b1022 55%, #070912 100%);
+    radial-gradient(ellipse 70% 55% at 85% 0%, rgb(139 92 246 / .22), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 0% 100%, rgb(139 92 246 / .14), transparent 65%),
+    linear-gradient(160deg, #0a0a0c 0%, #130c24 55%, #0a0712 100%);
   background-attachment: fixed;
   color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--color-accent); color: #000; }
