@@ -38,11 +38,6 @@ export const devProjects: DevProject[] = [
     repo: gh("track-your-pace"), url: "https://track-your-pace.vercel.app", cover: "/projects/track-your-pace.jpg",
   },
   {
-    slug: "retro128", name: "Retrô 128", kind: "devops",
-    desc: "Loja fictícia usada para investigar incidentes em produção: painel de logs, deploy automático e rollback por versão.",
-    stack: ["JavaScript", "GitHub Actions", "GitHub Pages"], repo: gh("retro128-loja"),
-  },
-  {
     slug: "streamingDados", name: "Streaming em dados", kind: "ciência de dados",
     desc: "Mineração dos catálogos de Netflix, Disney+ e Prime Video para prever o sucesso de um título.",
     stack: ["Python", "pandas"], repo: gh("streaming-success-datamining"),
