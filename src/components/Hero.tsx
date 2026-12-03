@@ -53,7 +53,7 @@ export default function Hero() {
             <span aria-hidden className="block text-accent">{last}</span>
           </h1>
           <p className="mt-8 max-w-lg text-sm leading-relaxed text-dim">
-            Engenheira de software. Faço sites para negócios locais e aplicações completas, do layout ao banco de dados, escritos do zero.
+            Engenheira de software full-stack. Crio sites, sistemas e produtos digitais do zero para empresas, marcas e ideias que precisam sair do papel: da interface ao back-end, com testes e deploy.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href="#web" className={btnSolid}>ver projetos <span aria-hidden className="transition-transform group-hover:translate-y-0.5">↓</span></a>
