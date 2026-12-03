@@ -36,7 +36,7 @@ export default function WebProjects() {
                 </span>
               </div>
               <a href={pr.url} target="_blank" rel="noopener" className="block overflow-hidden" tabIndex={-1}>
-                <img src={pr.cover} alt={pr.coverAlt} loading="lazy" width={1200} height={750}
+                <img src={pr.cover} alt={pr.coverAlt} loading="lazy" width={1440} height={900}
                   className="aspect-[16/10] w-full object-cover object-top grayscale-[35%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
               </a>
               <div className="border-t border-line p-4 md:p-5">
