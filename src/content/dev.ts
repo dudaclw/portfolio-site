@@ -27,7 +27,7 @@ export const devProjects: DevProject[] = [
   },
   {
     slug: "capacityView", name: "Capacity View", kind: "gestão de equipe",
-    desc: "Calendário de capacidade: quem está em qual projeto e quando, sobrealocação, ausências e simulação de alocações antes de confirmar.",
+    desc: "Calendário de capacidade: quem está em qual projeto e quando, sobrealocação, dashboard de riscos da equipe e simulação de alocações antes de confirmar.",
     stack: ["React 19", "Vite", "TypeScript", "shadcn/ui"],
     repo: gh("capacity-view"), url: "https://capacity-view.vercel.app", cover: "/projects/capacity-view.jpg",
   },
