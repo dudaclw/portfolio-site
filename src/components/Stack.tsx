@@ -10,7 +10,7 @@ const b = ["Supabase", "Docker", "Vitest", "Playwright", "GitHub Actions", "Verc
 const proof: [number, string][] = [
   [projects.length, "sites publicados, para cliente e como proposta"],
   [devProjects.length, "aplicações com código aberto no GitHub"],
-  [134, "testes automatizados em um único projeto"],
+  [441, "testes automatizados em um único projeto"],
   [0, "templates prontos: tudo é escrito do zero"],
 ];
 

@@ -7,6 +7,12 @@ const gh = (r: string) => `${site.github}/${r}`;
 
 export const devProjects: DevProject[] = [
   {
+    slug: "projetosAgeis", name: "Portfólio de projetos ágeis", kind: "gestão ágil",
+    desc: "Backlog, sprints, capacidade da equipe, burndown e velocity. Domínio em camadas, API REST e 441 testes, com roteiro de aceite no navegador rodando na CI.",
+    stack: ["Next.js 16", "TypeScript", "Zod", "Vitest", "Playwright", "GitHub Actions"],
+    repo: gh("portfolio-tool"), url: "https://portfolio-tool-beige.vercel.app", cover: "/projects/portfolio-tool.jpg",
+  },
+  {
     slug: "scriptum", name: "Scriptum", kind: "app full-stack",
     desc: "App de notas em Markdown com tags, notas fixadas e busca instantânea (Cmd/Ctrl + K). API REST com cadastro, verificação por e-mail e login com JWT.",
     stack: ["React 19", "Tiptap", "Java 21", "Spring Boot", "PostgreSQL", "Docker"],
@@ -26,15 +32,9 @@ export const devProjects: DevProject[] = [
     repo: gh("capacity-view"), url: "https://capacity-view.vercel.app", cover: "/projects/capacity-view.jpg",
   },
   {
-    slug: "projetosAgeis", name: "Portfólio de projetos ágeis", kind: "produtividade",
-    desc: "Backlog, sprints, capacidade da equipe, burndown e velocity. Roda inteiro no computador, sem login e sem rede.",
-    stack: ["Next.js 16", "TypeScript", "Zod", "Vitest", "Playwright"],
-    repo: gh("portfolio-tool"), cover: "/projects/portfolio-tool.jpg",
-  },
-  {
     slug: "trackYourPace", name: "Track Your Pace", kind: "hábitos",
     desc: "Acompanhe hobbies sem pressão: registro de atividades, streaks, diário e evolução no histórico.",
-    stack: ["React 18", "Vite", "TypeScript", "shadcn/ui"],
+    stack: ["React 18", "Vite", "TypeScript", "shadcn/ui", "Vitest"],
     repo: gh("track-your-pace"), url: "https://track-your-pace.vercel.app", cover: "/projects/track-your-pace.jpg",
   },
   {
