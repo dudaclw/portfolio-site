@@ -48,9 +48,9 @@ export default function Process() {
           </div>
 
           {/* etapa atual em detalhe */}
-          <div key={cur} className="reveal in glass rounded-2xl !border-accent/50 p-5 md:p-7" aria-live="polite">
+          <div key={cur} className="@container reveal in glass rounded-2xl !border-accent/50 p-5 md:p-7" aria-live="polite">
             <p className="text-[11px] text-dim">etapa {String(cur + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</p>
-            <h3 className="display mt-2 text-4xl md:text-5xl">{title}</h3>
+            <h3 className="display mt-2 text-[clamp(1.5rem,9cqi,3rem)]">{title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-dim">{what}</p>
             <p className="mt-5 text-[11px] uppercase tracking-[0.2em] text-accent">você recebe</p>
             <ul className="mt-2 space-y-1.5 text-sm">
