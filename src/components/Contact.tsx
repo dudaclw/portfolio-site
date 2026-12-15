@@ -23,12 +23,12 @@ export default function Contact() {
       <div className="mx-auto mt-12 max-w-7xl px-5 md:px-8">
         <Reveal>
           <WaLink origin="contato" message={`Olá, ${site.firstName}! Vi seu portfólio e quero conversar sobre um projeto.`}
-            className="group flex items-center justify-between gap-6 glass rounded-3xl !border-accent/50 p-6 transition-colors hover:bg-accent hover:text-black md:p-10">
+            className="group flex items-center justify-between gap-6 glass rounded-3xl !border-accent/50 p-6 transition-all duration-300 hover:!border-accent hover:bg-accent/15 hover:shadow-[inset_0_1px_0_rgb(255_255_255/.3),0_0_70px_-14px_rgb(139_92_246/.75)] md:p-10">
             <span>
-              <span className="block text-xs text-dim group-hover:text-black/70">$ ./contato --whatsapp</span>
+              <span className="block text-xs text-dim transition-colors group-hover:text-accent">$ ./contato --whatsapp</span>
               <span className="display mt-3 block text-4xl md:text-6xl">Falar no WhatsApp</span>
             </span>
-            <span aria-hidden className="text-4xl transition-transform group-hover:translate-x-2 md:text-6xl">→</span>
+            <span aria-hidden className="text-4xl text-accent transition-transform duration-300 group-hover:translate-x-2 md:text-6xl">→</span>
           </WaLink>
         </Reveal>
         <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
