@@ -27,8 +27,8 @@ export default function WebProjects() {
         <div ref={track} className="mt-8 flex flex-col gap-10 px-5 md:flex-row md:gap-8 md:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
           style={{ transform: `translateX(${-p * shift}px)` }}>
           {projects.map((pr, i) => (
-            <article key={pr.slug} className="group shrink-0 border border-line bg-panel transition-colors hover:border-accent md:w-[min(58vw,760px,calc((100svh-430px)*1.6))]">
-              <div className="flex items-center gap-2 border-b border-line px-3 py-2 text-[11px] text-dim">
+            <article key={pr.slug} className="glass group shrink-0 overflow-hidden rounded-2xl transition-colors hover:border-accent/60 md:w-[min(58vw,760px,calc((100svh-430px)*1.6))]">
+              <div className="flex items-center gap-2 border-b border-white/10 px-3 py-2 text-[11px] text-dim">
                 <span className="text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span className="truncate">https://{new URL(pr.url).host}</span>
               </div>
@@ -39,7 +39,7 @@ export default function WebProjects() {
                 <img src={pr.cover} alt={pr.coverAlt} loading="lazy" width={1440} height={900}
                   className="aspect-[16/10] w-full object-cover object-top grayscale-[35%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
               </a>
-              <div className="border-t border-line p-4 md:p-5">
+              <div className="border-t border-white/10 p-4 md:p-5">
                 <div className="flex items-center justify-between gap-4">
                   <h3 className="display truncate text-3xl">{pr.name}</h3>
                   <a href={pr.url} target="_blank" rel="noopener" className={`${btnGhost} shrink-0 !px-3 !py-1.5`}>
@@ -48,7 +48,7 @@ export default function WebProjects() {
                 </div>
                 <p className="mt-2 truncate text-xs text-dim">{pr.shortLine}</p>
                 <ul className="mt-3 flex flex-wrap gap-2">
-                  {pr.highlights.map((h) => <li key={h} className="border border-line px-2 py-0.5 text-[11px] text-dim">{h}</li>)}
+                  {pr.highlights.map((h) => <li key={h} className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-[11px] text-dim">{h}</li>)}
                 </ul>
               </div>
             </article>

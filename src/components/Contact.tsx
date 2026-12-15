@@ -14,7 +14,7 @@ export default function Contact() {
       <div className="mx-auto mt-12 max-w-7xl px-5 md:px-8">
         <Reveal>
           <WaLink origin="contato" message={`Olá, ${site.firstName}! Vi seu portfólio e quero conversar sobre um projeto.`}
-            className="group flex items-center justify-between gap-6 border border-accent bg-void/60 p-6 transition-colors hover:bg-accent hover:text-black md:p-10">
+            className="group flex items-center justify-between gap-6 glass rounded-3xl !border-accent/50 p-6 transition-colors hover:bg-accent hover:text-black md:p-10">
             <span>
               <span className="block text-xs text-dim group-hover:text-black/70">$ ./contato --whatsapp</span>
               <span className="display mt-3 block text-4xl md:text-7xl">Falar no WhatsApp</span>
@@ -22,12 +22,12 @@ export default function Contact() {
             <span aria-hidden className="text-4xl transition-transform group-hover:translate-x-2 md:text-6xl">→</span>
           </WaLink>
         </Reveal>
-        <ul className="mt-6 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {links.map(([l, h, t], i) => (
             <li key={l}>
               <Reveal delay={i * 80}>
                 <a href={h} target={h.startsWith("mailto") ? undefined : "_blank"} rel="noopener"
-                  className="flex items-center justify-between gap-3 border-b border-line py-5 text-sm transition-colors hover:text-accent sm:px-4">
+                  className="glass flex items-center justify-between gap-3 rounded-2xl px-5 py-5 text-sm transition-colors hover:border-accent/60 hover:text-accent">
                   <span><span className="block text-[11px] text-dim">// {l}</span>{t}</span><span aria-hidden>↗</span>
                 </a>
               </Reveal>

@@ -63,7 +63,7 @@ export default function Hero() {
 
         <div className="glass overflow-hidden rounded-2xl text-[13px]">
           <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2 text-[11px] text-dim">
-            <span className="size-2 border border-dim" /><span className="size-2 border border-dim" /><span className="size-2 bg-accent" />
+            <span className="size-2 rounded-full bg-white/20" /><span className="size-2 rounded-full bg-white/20" /><span className="size-2 rounded-full bg-accent" />
             <span className="ml-2">zsh — dudaclw</span>
           </div>
           <pre className="min-h-[13.5rem] whitespace-pre-wrap p-4 leading-relaxed" aria-label="Terminal de apresentação">

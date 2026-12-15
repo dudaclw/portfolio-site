@@ -30,8 +30,8 @@ export default function Process() {
 
         <div className="mx-auto mt-8 grid w-full max-w-7xl gap-4 px-5 md:mt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-6 md:px-8">
           {/* log do build */}
-          <div className="border border-line bg-panel">
-            <p className="border-b border-line px-4 py-2 text-[11px] text-dim">$ npm run projeto</p>
+          <div className="glass overflow-hidden rounded-2xl">
+            <p className="border-b border-white/10 px-4 py-2 text-[11px] text-dim">$ npm run projeto</p>
             <ol className="space-y-2 p-4 text-[12px] md:space-y-3 md:text-[13px]">
               {steps.map(([cmd, , , , st], i) => (
                 <li key={cmd} className={`flex gap-3 transition-all duration-300 ${i <= cur ? "opacity-100" : "opacity-25"}`}>
@@ -41,14 +41,14 @@ export default function Process() {
                 </li>
               ))}
             </ol>
-            <p aria-hidden className="border-t border-line px-4 py-3 text-[12px] tabular-nums">
+            <p aria-hidden className="border-t border-white/10 px-4 py-3 text-[12px] tabular-nums">
               <span className="text-accent">{"█".repeat(fill)}</span><span className="text-line">{"░".repeat(width - fill)}</span>
               <span className="ml-2 text-dim">{Math.round(p * 100)}%</span>
             </p>
           </div>
 
           {/* etapa atual em detalhe */}
-          <div key={cur} className="reveal in border border-accent/60 bg-panel p-5 md:p-7" aria-live="polite">
+          <div key={cur} className="reveal in glass rounded-2xl !border-accent/50 p-5 md:p-7" aria-live="polite">
             <p className="text-[11px] text-dim">etapa {String(cur + 1).padStart(2, "0")} / {String(steps.length).padStart(2, "0")}</p>
             <h3 className="display mt-2 text-4xl md:text-5xl">{title}</h3>
             <p className="mt-3 text-sm leading-relaxed text-dim">{what}</p>

@@ -2,7 +2,7 @@ import { devProjects, type DevProject } from "@/content/dev";
 import { useInView, useScramble, useTyped } from "@/lib/motion";
 import { SectionHead } from "./ui";
 
-const link = "group/l inline-flex items-center gap-2 border border-line px-3 py-1.5 text-xs transition-colors hover:border-accent hover:text-accent";
+const link = "glass group/l inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs transition-colors hover:border-accent hover:text-accent";
 
 function DevRow({ p, i }: { p: DevProject; i: number }) {
   const [ref, seen] = useInView<HTMLLIElement>(0.3);
@@ -26,16 +26,16 @@ function DevRow({ p, i }: { p: DevProject; i: number }) {
         </div>
       </div>
 
-      <div className="border border-line bg-panel transition-colors group-hover:border-accent">
-        <p className="flex items-center gap-1.5 border-b border-line px-3 py-2 text-[11px] text-dim">
-          <span className="size-2 border border-dim" /><span className="size-2 border border-dim" /><span className="size-2 bg-accent" />
+      <div className="glass overflow-hidden rounded-2xl transition-colors group-hover:border-accent/60">
+        <p className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2 text-[11px] text-dim">
+          <span className="size-2 rounded-full bg-white/20" /><span className="size-2 rounded-full bg-white/20" /><span className="size-2 rounded-full bg-accent" />
           <span className="ml-2 truncate">{host}</span>
         </p>
         {p.cover && (
           <img src={p.cover} alt={`Tela do ${p.name}`} loading="lazy" width={1440} height={900}
             className="aspect-[16/10] w-full object-cover object-top" />
         )}
-        <pre aria-hidden className={`whitespace-pre-wrap p-4 text-[12px] leading-relaxed text-dim ${p.cover ? "min-h-[6.5rem] border-t border-line" : "min-h-[9rem]"}`}>
+        <pre aria-hidden className={`whitespace-pre-wrap p-4 text-[12px] leading-relaxed text-dim ${p.cover ? "min-h-[6.5rem] border-t border-white/10" : "min-h-[9rem]"}`}>
           {typed}<span className="caret text-accent">▌</span>
         </pre>
       </div>
