@@ -1,12 +1,11 @@
 import { devProjects, type DevProject } from "@/content/dev";
-import { useInView, useScramble, useTyped } from "@/lib/motion";
+import { useInView, useTyped } from "@/lib/motion";
 import { SectionHead } from "./ui";
 
 const link = "glass group/l inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs transition-colors hover:border-accent hover:text-accent";
 
 function DevRow({ p, i }: { p: DevProject; i: number }) {
   const [ref, seen] = useInView<HTMLLIElement>(0.3);
-  const name = useScramble(p.name, seen, 700);
   const code = `const ${p.slug} = {\n  tipo: "${p.kind}",\n  stack: [${p.stack.map((s) => `"${s}"`).join(", ")}],\n};`;
   const typed = useTyped(code, seen, 2, 14);
   const host = p.url ? new URL(p.url).host : `github.com/dudaclw/${p.repo.split("/").pop()}`;
@@ -15,9 +14,7 @@ function DevRow({ p, i }: { p: DevProject; i: number }) {
       <span className="text-xs text-dim">0x{String(i + 1).padStart(2, "0")}</span>
       <div>
         <p className="text-[11px] uppercase tracking-[0.2em] text-accent">{p.kind}</p>
-        <h3 className="display mt-3 text-4xl transition-transform duration-300 group-hover:translate-x-2 md:text-5xl" aria-label={p.name}>
-          <span aria-hidden>{name}</span>
-        </h3>
+        <h3 className="display mt-3 text-4xl transition-transform duration-300 group-hover:translate-x-2 md:text-5xl">{p.name}</h3>
         <p className="mt-4 max-w-lg text-sm leading-relaxed text-dim">{p.desc}</p>
         {p.note && <p className="mt-3 text-xs text-dim/80">// {p.note}</p>}
         <div className="mt-6 flex flex-wrap gap-2">
