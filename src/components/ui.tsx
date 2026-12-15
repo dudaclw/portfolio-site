@@ -19,7 +19,7 @@ export function SectionHead({ n, tag, title, sub, right }: { n: string; tag: str
         <span className="text-accent">{n}</span><span aria-hidden className="h-px w-12 bg-line" />// {tag}
         {right && <span className="ml-auto tabular-nums">{right}</span>}
       </p>
-      <h2 className="display mt-4 text-5xl md:text-8xl" aria-label={title}><span aria-hidden>{t}</span></h2>
+      <h2 className="display mt-4 text-4xl md:text-7xl" aria-label={title}><span aria-hidden>{t}</span></h2>
       {sub && <p className="mt-4 max-w-xl text-sm leading-relaxed text-dim">{sub}</p>}
     </div>
   );

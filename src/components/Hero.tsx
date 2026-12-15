@@ -36,7 +36,7 @@ export default function Hero() {
   };
 
   return (
-    <section id="top" ref={box} onPointerMove={move} className="grid-bg relative flex min-h-svh flex-col justify-center overflow-hidden border-b border-line pt-12">
+    <section id="top" ref={box} onPointerMove={move} className="relative flex min-h-svh flex-col justify-center overflow-hidden border-b border-line pt-12">
       {/* mira que segue o cursor */}
       <div aria-hidden className="pointer-events-none absolute inset-0 hidden md:block">
         <div className="absolute inset-y-0 w-px bg-accent/40" style={{ left: "var(--mx, -10px)" }} />
@@ -48,7 +48,7 @@ export default function Hero() {
         style={{ transform: "translateY(calc(var(--s, 0) * 140px))", opacity: "calc(1 - var(--s, 0) * 1.2)" }}>
         <div>
           <p className="text-xs text-dim"><span className="text-accent">&gt;</span> portfólio — v2.0 — {new Date().getFullYear()}</p>
-          <h1 className="display mt-6 text-[17vw] lg:text-[10.5rem]" aria-label={site.name}>
+          <h1 className="display mt-6 text-[15vw] lg:text-[9rem]" aria-label={site.name}>
             <span aria-hidden className="block">{first}</span>
             <span aria-hidden className="block text-accent">{last}</span>
           </h1>

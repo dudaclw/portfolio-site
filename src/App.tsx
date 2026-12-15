@@ -5,10 +5,13 @@ import DevProjects from "@/components/DevProjects";
 import Stack from "@/components/Stack";
 import Process from "@/components/Process";
 import Contact from "@/components/Contact";
+import Spotlight from "@/components/Spotlight";
+import CommandPalette from "@/components/CommandPalette";
 
 export default function App() {
   return (
     <>
+      <Spotlight />
       <Nav />
       <main>
         <Hero />
@@ -18,6 +21,7 @@ export default function App() {
         <Process />
         <Contact />
       </main>
+      <CommandPalette />
     </>
   );
 }

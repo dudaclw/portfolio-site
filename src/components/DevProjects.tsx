@@ -15,7 +15,7 @@ function DevRow({ p, i }: { p: DevProject; i: number }) {
       <span className="text-xs text-dim">0x{String(i + 1).padStart(2, "0")}</span>
       <div>
         <p className="text-[11px] uppercase tracking-[0.2em] text-accent">{p.kind}</p>
-        <h3 className="display mt-3 text-5xl transition-transform duration-300 group-hover:translate-x-2 md:text-6xl" aria-label={p.name}>
+        <h3 className="display mt-3 text-4xl transition-transform duration-300 group-hover:translate-x-2 md:text-5xl" aria-label={p.name}>
           <span aria-hidden>{name}</span>
         </h3>
         <p className="mt-4 max-w-lg text-sm leading-relaxed text-dim">{p.desc}</p>

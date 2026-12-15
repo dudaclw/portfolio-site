@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { openPalette } from "./CommandPalette";
 
 const links = [["web", "#web"], ["dev", "#dev"], ["processo", "#processo"], ["contato", "#contato"]];
 
@@ -19,7 +20,11 @@ export default function Nav() {
             <a key={h} href={h} className="text-dim transition-colors hover:text-ink"><span className="text-accent">0{i + 1}.</span>{l}</a>
           ))}
         </nav>
-        <span className="tabular-nums text-dim" aria-hidden>[{String(Math.round(p * 100)).padStart(3, "0")}%]</span>
+        <span className="flex items-center gap-3">
+          <button onClick={openPalette} aria-label="Abrir comandos (Cmd ou Ctrl + K)"
+            className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[11px] text-dim transition-colors hover:border-accent hover:text-accent">⌘K</button>
+          <span className="hidden tabular-nums text-dim sm:inline" aria-hidden>[{String(Math.round(p * 100)).padStart(3, "0")}%]</span>
+        </span>
       </div>
       <div aria-hidden className="h-px origin-left bg-accent" style={{ transform: `scaleX(${p})` }} />
     </header>

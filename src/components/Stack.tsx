@@ -32,7 +32,7 @@ function Row({ items, rev }: { items: string[]; rev?: boolean }) {
     <div className="overflow-hidden">
       <div className={`marquee flex w-max ${rev ? "rev" : ""}`}>
         {[...items, ...items].map((t, i) => (
-          <span key={i} className="display flex items-center gap-8 px-4 text-5xl text-ink/90 md:text-7xl">
+          <span key={i} className="display flex items-center gap-8 px-4 text-4xl text-ink/90 md:text-6xl">
             {t}<span className="text-accent">/</span>
           </span>
         ))}
@@ -53,7 +53,7 @@ export default function Stack() {
           {proof.map(([n, l]) => (
             <div key={l} className="flex flex-col-reverse border-b border-line py-6 pr-4 lg:border-b-0">
               <dt className="mt-2 max-w-[14rem] text-xs leading-snug text-dim">{l}</dt>
-              <dd className="display text-7xl tabular-nums text-ink md:text-8xl"><Count to={n} on={seen} /></dd>
+              <dd className="display text-6xl tabular-nums text-ink md:text-7xl"><Count to={n} on={seen} /></dd>
             </div>
           ))}
         </dl>

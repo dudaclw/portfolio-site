@@ -24,13 +24,20 @@ body {
   color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--color-accent); color: #000; }
 :focus-visible { outline: 1px dashed var(--color-accent); outline-offset: 3px; }
+dialog input:focus-visible { outline: none; } /* a própria caixa já mostra o foco */
 
-.display { font-family: var(--font-display); font-weight: 900; font-stretch: 78%; text-transform: uppercase; letter-spacing: -0.02em; line-height: .86; }
+.display { font-family: var(--font-display); font-weight: 900; font-stretch: 78%; text-transform: uppercase; letter-spacing: -0.035em; line-height: .88; }
 
-/* malha de fundo, só linhas */
-.grid-bg {
+/* malha de fundo: fraca na página toda, nítida perto do cursor, com brilho roxo */
+.spotlight {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
   background-size: 56px 56px;
+  mask-image: radial-gradient(circle 340px at var(--px, 70%) var(--py, 20%), #000, rgb(0 0 0 / .14));
+}
+.spotlight::after {
+  content: ""; position: absolute; inset: 0;
+  background: radial-gradient(circle 460px at var(--px, 70%) var(--py, 20%), rgb(139 92 246 / .13), transparent 70%);
 }
 
 /* liquid glass: vidro translúcido com reflexo nas bordas */

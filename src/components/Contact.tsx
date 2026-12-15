@@ -1,6 +1,15 @@
 import { site } from "@/content/site";
 import { Reveal, SectionHead, WaLink } from "./ui";
 
+// "há 3 horas", "há 2 dias"
+function ago(iso: string) {
+  const s = (new Date(iso).getTime() - Date.now()) / 1000;
+  const rtf = new Intl.RelativeTimeFormat("pt-BR", { numeric: "auto" });
+  for (const [u, n] of [["day", 86400], ["hour", 3600], ["minute", 60]] as const)
+    if (Math.abs(s) >= n) return rtf.format(Math.round(s / n), u);
+  return "agora";
+}
+
 export default function Contact() {
   const links = [
     ["email", `mailto:${site.email}`, site.email],
@@ -9,7 +18,7 @@ export default function Contact() {
   ].filter(([, h]) => h);
 
   return (
-    <section id="contato" className="grid-bg py-24 md:py-32">
+    <section id="contato" className="py-24 md:py-32">
       <SectionHead n="04" tag="contato" title="Vamos construir?" sub="Tem um negócio que precisa de site, ou uma ideia que precisa virar sistema? Me chama." />
       <div className="mx-auto mt-12 max-w-7xl px-5 md:px-8">
         <Reveal>
@@ -17,7 +26,7 @@ export default function Contact() {
             className="group flex items-center justify-between gap-6 glass rounded-3xl !border-accent/50 p-6 transition-colors hover:bg-accent hover:text-black md:p-10">
             <span>
               <span className="block text-xs text-dim group-hover:text-black/70">$ ./contato --whatsapp</span>
-              <span className="display mt-3 block text-4xl md:text-7xl">Falar no WhatsApp</span>
+              <span className="display mt-3 block text-4xl md:text-6xl">Falar no WhatsApp</span>
             </span>
             <span aria-hidden className="text-4xl transition-transform group-hover:translate-x-2 md:text-6xl">→</span>
           </WaLink>
@@ -37,7 +46,10 @@ export default function Contact() {
       </div>
       <footer className="mx-auto mt-24 flex max-w-7xl flex-wrap justify-between gap-2 px-5 text-[11px] text-dim md:px-8">
         <span>© {new Date().getFullYear()} {site.name} · {site.city}</span>
-        <span>feito do zero com react + vite<span className="caret text-accent">_</span></span>
+        <span className="tabular-nums">
+          {__BUILD__.sha && <>build <a href={`${site.github}/portfolio-site/commit/${__BUILD__.sha}`} target="_blank" rel="noopener" className="text-accent hover:underline">{__BUILD__.sha.slice(0, 7)}</a> · </>}
+          deploy {ago(__BUILD__.at)} · react + vite<span className="caret text-accent">_</span>
+        </span>
       </footer>
     </section>
   );
