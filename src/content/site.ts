@@ -2,7 +2,7 @@
 export const site = {
   name: "Eduarda Kacprzak",
   firstName: "Eduarda",
-  city: "Cascavel/PR",
+  city: "Brasil",
   whatsapp: "5545999106527",
   email: "egkacprzak@gmail.com",
   domain: "https://kacprzak-duda.vercel.app", // [domínio] trocar quando tiver o próprio
