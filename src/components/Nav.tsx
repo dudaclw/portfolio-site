@@ -14,7 +14,7 @@ export default function Nav() {
   return (
     <header className="glass fixed inset-x-3 top-3 z-50 mx-auto max-w-7xl overflow-hidden rounded-2xl">
       <div className="flex h-12 items-center justify-between gap-4 px-5 text-xs md:px-8">
-        <a href="#top"><span className="text-accent">~/</span>eduarda<span className="caret text-accent">_</span></a>
+        <a href="#top"><span className="text-accent">~/</span>dudaclw<span className="caret text-accent">_</span></a>
         <nav className="hidden gap-7 md:flex">
           {links.map(([l, h], i) => (
             <a key={h} href={h} className="text-dim transition-colors hover:text-ink"><span className="text-accent">0{i + 1}.</span>{l}</a>
