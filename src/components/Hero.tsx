@@ -61,8 +61,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="border border-line bg-panel text-[13px]">
-          <div className="flex items-center gap-1.5 border-b border-line px-3 py-2 text-[11px] text-dim">
+        <div className="glass overflow-hidden rounded-2xl text-[13px]">
+          <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2 text-[11px] text-dim">
             <span className="size-2 border border-dim" /><span className="size-2 border border-dim" /><span className="size-2 bg-accent" />
             <span className="ml-2">zsh — dudaclw</span>
           </div>

@@ -11,8 +11,8 @@ export default function Nav() {
     return () => removeEventListener("scroll", on);
   }, []);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-void/95">
-      <div className="mx-auto flex h-12 max-w-7xl items-center justify-between gap-4 px-5 text-xs md:px-8">
+    <header className="glass fixed inset-x-3 top-3 z-50 mx-auto max-w-7xl overflow-hidden rounded-2xl">
+      <div className="flex h-12 items-center justify-between gap-4 px-5 text-xs md:px-8">
         <a href="#top"><span className="text-accent">~/</span>eduarda<span className="caret text-accent">_</span></a>
         <nav className="hidden gap-7 md:flex">
           {links.map(([l, h], i) => (

@@ -31,11 +31,11 @@ export default function WebProjects() {
               <div className="flex items-center gap-2 border-b border-line px-3 py-2 text-[11px] text-dim">
                 <span className="text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span className="truncate">https://{new URL(pr.url).host}</span>
-                <span className={`ml-auto shrink-0 ${pr.status === "proposta" ? "" : "text-accent"}`}>
+              </div>
+              <a href={pr.url} target="_blank" rel="noopener" className="relative block overflow-hidden" tabIndex={-1}>
+                <span className={`glass absolute right-3 top-3 z-10 rounded-full bg-void/60 px-3 py-1.5 text-[11px] ${pr.status === "proposta" ? "text-ink" : "text-accent"}`}>
                   {{ cliente: "● no ar · cliente", "no-ar": "● no ar", proposta: "○ proposta" }[pr.status]}
                 </span>
-              </div>
-              <a href={pr.url} target="_blank" rel="noopener" className="block overflow-hidden" tabIndex={-1}>
                 <img src={pr.cover} alt={pr.coverAlt} loading="lazy" width={1440} height={900}
                   className="aspect-[16/10] w-full object-cover object-top grayscale-[35%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0" />
               </a>

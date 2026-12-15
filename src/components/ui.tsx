@@ -1,9 +1,9 @@
 import { trackWhatsApp, waLink } from "@/lib/whatsapp";
 import { useInView, useScramble } from "@/lib/motion";
 
-const btn = "group inline-flex items-center gap-3 border px-4 py-2.5 text-xs uppercase tracking-[0.18em] transition-colors";
+const btn = "group inline-flex items-center gap-3 rounded-full border px-4 py-2.5 text-xs uppercase tracking-[0.18em] transition-colors";
 export const btnSolid = `${btn} border-accent bg-accent text-black hover:bg-transparent hover:text-accent`;
-export const btnGhost = `${btn} border-line text-ink hover:border-accent hover:text-accent`;
+export const btnGhost = `${btn} glass text-ink hover:border-accent hover:text-accent`;
 
 export function Reveal({ children, className = "", delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
   const [ref, seen] = useInView<HTMLDivElement>(0.15);
